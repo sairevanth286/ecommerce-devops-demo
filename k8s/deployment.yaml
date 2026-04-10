@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: ecommerce-app
-        image: sairevanth286/devops-webapp:latest # Replaced during CI/CD
+        image: revanth286/devops-webapp:latest # Replaced during CI/CD
         ports:
         - containerPort: 80
         resources:

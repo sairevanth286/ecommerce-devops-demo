@@ -4,7 +4,7 @@ pipeline {
     environment {
         // Ensure you have these credentials stored in Jenkins
         DOCKERHUB_CREDENTIALS = credentials('dockerhub-credentials')
-        DOCKER_IMAGE = "sairevanth286/devops-webapp"
+        DOCKER_IMAGE = "revanth286/devops-webapp"
         IMAGE_TAG = "${env.BUILD_NUMBER}"
     }
 
@@ -39,7 +39,7 @@ pipeline {
             steps {
                 script {
                     echo "Updating the image in the Kubernetes Deployment manifest"
-                    sh "sed -i 's|sairevanth286/devops-webapp:.*|${DOCKER_IMAGE}:${IMAGE_TAG}|g' k8s/deployment.yaml"
+                    sh "sed -i 's|revanth286/devops-webapp:.*|${DOCKER_IMAGE}:${IMAGE_TAG}|g' k8s/deployment.yaml"
                     
                     echo "Running Ansible Playbook to deploy to Kubernetes"
                     try {
