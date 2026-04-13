@@ -56,6 +56,17 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy Monitoring Stack') {
+            steps {
+                script {
+                    echo "Deploying Prometheus and Grafana Monitoring Stack"
+                    dir('ansible') {
+                        sh "ansible-playbook -i inventory.ini deploy-monitoring.yml"
+                    }
+                }
+            }
+        }
     }
 
     post {

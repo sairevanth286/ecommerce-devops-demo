@@ -1,0 +1,23 @@
+---
+- name: Deploy Prometheus and Grafana (Monitoring Stack)
+  hosts: kubernetes_master
+  become: no
+  tasks:
+    - name: Add Prometheus Community Helm Repository
+      command: helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+
+    - name: Update Helm Repositories
+      command: helm repo update
+
+    - name: Create monitoring namespace
+      command: kubectl create namespace monitoring
+      ignore_errors: yes
+
+    - name: Install kube-prometheus-stack (includes Grafana and Prometheus Alarms)
+      command: helm upgrade --install monitoring-stack prometheus-community/kube-prometheus-stack --namespace monitoring
+      
+    - name: Wait for Prometheus Pods to be ready
+      command: kubectl wait --for=condition=ready pod -l app=kube-prometheus-stack-prometheus -n monitoring --timeout=120s
+
+    - name: Wait for Grafana Pods to be ready
+      command: kubectl wait --for=condition=ready pod -l app.kubernetes.io/name=grafana -n monitoring --timeout=120s
